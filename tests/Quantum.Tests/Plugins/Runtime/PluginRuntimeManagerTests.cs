@@ -99,7 +99,7 @@ public sealed class PluginRuntimeManagerTests
         market.Package = market.Package with { Archive = archive.ToArray() };
         var approved = false;
         var prompts = new List<string>();
-        var installer = new MarketplacePluginInstaller(client, manager, new(new Uri("https://quantum.io-vii.com"), "0.1.0"));
+        var installer = new MarketplacePluginInstaller(client, manager, new(new Uri("https://quantum.io7.tech"), "0.1.0"));
         var endpoint = new PluginInstallationRpc(fixture.Catalog, manager, client, installer, (caller, source) =>
         {
             prompts.Add(caller);

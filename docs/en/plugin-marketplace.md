@@ -6,7 +6,7 @@ Desktop browses reviewed plugins from Quantum Platform at `/marketplace`. The de
 
 ## Connect
 
-Set `QUANTUM_PLATFORM_URL` before launching to select a development or private deployment. It accepts an absolute HTTP or HTTPS URL, such as `https://plugins.example.com`. Invalid values fall back to the official platform. `QUANTUM_SDK_VERSION` can override the plugin SDK version for testing. By default Desktop reads the informational version of its loaded `Quantum.Plugin.Abstraction` assembly, preserves prerelease identifiers and omits build metadata. The Desktop application version and `QUANTUM_VERSION` do not determine plugin compatibility.
+Desktop defaults to `https://quantum.io7.tech/`. Set `QUANTUM_PLATFORM_URL` before launching to select a development or private deployment. It accepts an absolute HTTP or HTTPS URL, such as `https://plugins.example.com`. Invalid values fall back to the official platform. `QUANTUM_SDK_VERSION` can override the plugin SDK version for testing. By default Desktop reads the informational version of its loaded `Quantum.Plugin.Abstraction` assembly, preserves prerelease identifiers and omits build metadata. The Desktop application version and `QUANTUM_VERSION` do not determine plugin compatibility.
 
 ## Install
 
