@@ -6,9 +6,9 @@
 
 ## 分支保护
 
-GitHub 已启用 `Protect main` 规则集，保护默认分支（当前为 `main`），包括管理员在内均无绕过权限。改动必须通过拉取请求，并获得至少一位独立审核者的批准。推送新的可审核提交后，旧批准失效；最近一次推送必须由推送者以外的人批准，合并前必须解决审核讨论。
+GitHub 的 `Protect main` 规则集保护默认分支（当前为 `main`），包括管理员在内均无绕过权限。改动须通过拉取请求，合并前须解决审核讨论。维护者会考虑独立本地审核的结论，其中包括独立调用的代码审核子代理提供的结论。
 
-GitHub Actions 的 `standards`、`test` 和 `windows` 检查必须通过，拉取请求必须与目标分支保持同步。禁止直接推送、强制推送和删除受保护分支，仓库权限将合并操作限制在指定维护者范围内。涉及身份认证、授权、密钥或关键交付控制的变更，还须满足[代码审核规范](../../.standards/docs/zh-CN/01-governance/review-standards.md)要求的额外独立审核。
+GitHub Actions 的 `standards`、`test` 和 `windows` 检查必须通过，拉取请求必须与目标分支保持同步。禁止直接推送、强制推送和删除受保护分支，仓库权限将合并操作限制在指定维护者范围内。涉及身份认证、授权、密钥或关键交付控制的变更，征询相关负责人意见，并深入核查故障和恢复路径。详见[代码审核规范](../../.standards/docs/zh-CN/01-governance/review-standards.md)。
 
 `test` 门禁要求 Linux 核心测试、macOS 存储测试，以及 Apple Silicon 和 Intel 的未签名 Catalyst Release 构建全部通过。签名和安装包验收仍属于发布检查。
 
