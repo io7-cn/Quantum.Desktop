@@ -8,7 +8,7 @@ namespace Quantum.Tests.Networking.Relay;
 public sealed class MobileConnectionTests
 {
     [Theory]
-    [InlineData("https://quantum.io-vii.com", "https://quantum.io-vii.com/")]
+    [InlineData("https://quantum.io7.tech", "https://quantum.io7.tech/")]
     [InlineData(" https://example.com/platform/ ", "https://example.com/platform/")]
     [InlineData("http://localhost:8080", "http://localhost:8080/")]
     public void AdvancedSettingsNormalizeValidPlatformAddresses(string input, string expected)

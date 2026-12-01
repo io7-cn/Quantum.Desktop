@@ -101,7 +101,7 @@ public sealed class MarketplacePluginInstallerTests
         services.AddLocalization();
         services.AddSingleton(client);
         services.AddSingleton(runtime);
-        services.AddSingleton(new QuantumMarketplaceOptions(new Uri("https://quantum.io-vii.com"), "0.3.0-rc.2"));
+        services.AddSingleton(new QuantumMarketplaceOptions(new Uri("https://quantum.io7.tech"), "0.3.0-rc.2"));
         services.AddSingleton<MarketplacePluginInstaller>();
         services.AddSingleton(catalog);
         await using var provider = services.BuildServiceProvider();
@@ -128,7 +128,7 @@ public sealed class MarketplacePluginInstallerTests
     {
         var client = DispatchProxy.Create<IQuantumMarketplaceClient, MarketStub>();
         var runtime = DispatchProxy.Create<IPluginRuntimeManager, RuntimeStub>();
-        return (new(client, runtime, new(new Uri("https://quantum.io-vii.com"), "0.3.0-rc.2")), (MarketStub)(object)client, (RuntimeStub)(object)runtime);
+        return (new(client, runtime, new(new Uri("https://quantum.io7.tech"), "0.3.0-rc.2")), (MarketStub)(object)client, (RuntimeStub)(object)runtime);
     }
 
     public class MarketStub : DispatchProxy
@@ -140,7 +140,7 @@ public sealed class MarketplacePluginInstallerTests
         public MarketplaceDownload Package = new("calendar.zip", "application/zip", [1, 2, 3], 3, "hash");
         protected override object? Invoke(MethodInfo? method, object?[]? args)
         {
-            if (method!.Name == "get_BaseAddress") return new Uri("https://quantum.io-vii.com");
+            if (method!.Name == "get_BaseAddress") return new Uri("https://quantum.io7.tech");
             if (method!.Name == "CheckCompatibilityAsync")
             {
                 RequestedSdkVersion = (string)args![1]!;

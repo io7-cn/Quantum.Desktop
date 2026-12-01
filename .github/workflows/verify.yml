@@ -75,8 +75,17 @@ jobs:
           submodules: recursive
           persist-credentials: false
       - uses: actions/setup-dotnet@v5
+        id: windows-sdk
         with:
           dotnet-version: 10.0.x
+          dotnet-quality: ga
+      - name: Select the installed .NET 10 SDK
+        shell: pwsh
+        env:
+          SDK_VERSION: ${{ steps.windows-sdk.outputs.dotnet-version }}
+        run: |
+          @{ sdk = @{ version = $env:SDK_VERSION; rollForward = 'disable' } } |
+            ConvertTo-Json -Compress | Set-Content -LiteralPath global.json -Encoding utf8
       - run: powershell -NoProfile -ExecutionPolicy Bypass -File tests/Quantum.Tests/Platforms/Windows/Uninstall.Tests.ps1
       - run: dotnet workload install maui-windows --skip-manifest-update
       - run: dotnet build src/Quantum/Quantum.csproj -c Debug -f net10.0-windows10.0.19041.0

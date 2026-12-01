@@ -6,7 +6,7 @@ Quantum 桌面端通过独立部署的 Quantum Platform 浏览和安装已审核
 
 ## 连接平台
 
-默认平台地址为 `https://quantum.io-vii.com/`。如需连接本地开发环境或私有部署，可以在启动 Quantum 前配置：
+默认平台地址为 `https://quantum.io7.tech/`。如需连接本地开发环境或私有部署，可以在启动 Quantum 前配置：
 
 ```powershell
 $env:QUANTUM_PLATFORM_URL = "https://plugins.example.com"

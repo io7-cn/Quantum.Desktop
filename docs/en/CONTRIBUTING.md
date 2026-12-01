@@ -6,9 +6,9 @@ Branch from the current `main` and keep commits focused. Describe the behavior c
 
 ## Branch protection
 
-The active GitHub ruleset `Protect main` protects the default branch, currently `main`, without bypass actors, including administrators. Changes must go through a pull request with at least one independent approval. New reviewable commits dismiss stale approvals, the latest push requires approval from someone other than its pusher, and review discussions must be resolved before merging.
+The GitHub ruleset `Protect main` protects the default branch, currently `main`, without bypass actors, including administrators. Changes go through a pull request, with review discussions resolved before merging. Maintainers consider independent local review findings, including reviews by a separately invoked code review subagent.
 
-The GitHub Actions checks `standards`, `test` and `windows` are required, and the pull request must be up to date with the target branch. Direct pushes, force pushes and branch deletion are blocked. Repository permissions limit merges to designated maintainers. Changes to authentication, authorization, secrets or critical delivery controls require the additional independent reviews specified by the [review standards](../../.standards/docs/en/01-governance/review-standards.md).
+The GitHub Actions checks `standards`, `test` and `windows` are required, and the pull request must be up to date with the target branch. Direct pushes, force pushes and branch deletion are blocked. Repository permissions limit merges to designated maintainers. Seek relevant owner input and review failure and recovery paths for changes to authentication, authorization, secrets or critical delivery controls. See the [review standards](../../.standards/docs/en/01-governance/review-standards.md).
 
 The `test` gate requires Linux core tests plus macOS storage tests and unsigned Catalyst Release builds for Apple Silicon and Intel. Signing and installer acceptance remain release checks.
 

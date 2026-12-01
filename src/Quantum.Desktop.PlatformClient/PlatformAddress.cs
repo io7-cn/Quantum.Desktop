@@ -2,7 +2,7 @@ namespace Quantum.Mobile.Internal;
 
 public static class PlatformAddress
 {
-    public const string DefaultUrl = "https://quantum.io-vii.com/";
+    public const string DefaultUrl = "https://quantum.io7.tech/";
 
     public static Uri Parse(string? value)
     {
